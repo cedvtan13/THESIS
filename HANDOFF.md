@@ -1,12 +1,33 @@
-Picking up work in progress. Handoff first written 2026-10-29 ~00:30 (the night before run 2's sowing). **Merged 2026-11-01** from two sources: Cedric's Oct 29 session (start of run 2, ROI re-fits, answers from the adviser) and Kent's Nov 1 handoff (D3 check on Oct 31). Kent's claims were checked against his data snapshot (commit `ab88adb`); corrections are marked. You have no prior history with this; everything you need is below.
+# Project Handoff & Continuity Guide
 
-**Read "Run 2 problems" first.** The run is in trouble on day 3 for the same reason run 1 was, and the cause is power, not software.
+> [!IMPORTANT]
+> **READ FIRST — Current Status (Nov 24, 2026): Post-Initial Checking Outcome & Path to Re-Checking (Next Year / Term)**
+> - **Initial Milestone Outcome (Nov 21, 2026):** The project did not pass the initial checking milestone. A re-checking has been scheduled for next year / early next term.
+> - **Primary Causes & Re-Check Requirements:**
+>   1. **Biological Run Maturity:** The live pechay crop was at Day 24 of 30, meaning ground-truth destructive harvest biomass (Deliverable 4) could not yet be collected without cutting the experiment short. For the re-checking, complete 30-day harvest data (`harvest_weights.csv`) and the fully fitted empirical 6-term regression model (`analyze_yield.py`) are required.
+>   2. **Hardware & Power Stability:** Unresolved power outages (e.g. 41-hr AC grid loss on D2–D3 and Pi restarts) and localized probe wetting (P-06 dripper placement, P-01 sensor interference) must be permanently resolved before commencing the next official run.
+>   3. **External Model Verification Benchmarking:** While awaiting the completed 30-day harvest, the yield and growth modeling pipeline has been 100% verified against the public Wageningen 3rd AGC Lettuce dataset (388 plants, Lin et al., 2022; LOOCV $R^2 = 0.934$, MAE $13\text{–}21\text{ g}$).
+> - **Deliverables Dashboard:** A unified 6-panel summary covering Table I Deliverables 1–7 is generated and tracked at [`DELIVERABLES/all_deliverables_dashboard.png`](file:///Users/moapilaw/Desktop/THESIS/DELIVERABLES/all_deliverables_dashboard.png). Run `python3 tools/plot_all_deliverables.py` to refresh.
 
-## READ FIRST: status Nov 17, 2026 (D20) and rules until harvest
+---
 
-**Project checking: Sat Nov 21, 1:30 to 4:30 PM** (D24). Plan and daily tasks: `2026-11-17-plan-to-nov21-checking.md`.
+## 1. Action Items for Next-Year Re-Checking
 
-*Updated by Claude with Kent, Nov 17. The latest state is here; older sections below are history.*
+| Workstream | Priority | Owner | Key Action & Target File |
+| :--- | :--- | :--- | :--- |
+| **Run 2 Completion or Replant Decision** | High | All | Agree on whether to run Run 2 to D30 harvest (Nov 27) as ground truth, or execute the fresh replant protocol ([2026-11-19-replant-plan.md](file:///Users/moapilaw/Desktop/THESIS/2026-11-19-replant-plan.md)). |
+| **Deliverable 4 (Harvest Weighing)** | Critical | Cedric | On harvest day (D30), immediately cut above-ground biomass and record weights to 0.01 g with [Dual_Archi/record_harvest.py](file:///Users/moapilaw/Desktop/THESIS/Dual_Archi/record_harvest.py). |
+| **Deliverables 5 & 6 (Empirical Yield Fit)** | Critical | Cedric | Run `python3 Dual_Archi/analyze_yield.py` on the joined `growth_dataset.csv` + `harvest_weights.csv` to compute in-sample and LOOCV $R^2$ and MAE. |
+| **Power & Hardware Hardening** | High | Rey / Kent | Replace Pi power supply with dedicated 5.1V 3A unit; verify ESP32 brownout prevention on multi-valve actuation; check UPS runtime. |
+| **Sensor & Dripper Recalibration** | High | Kent | Adjust drip emitter positions away from capacitive probe blades (fixing P-06 spike); verify probe 3.3V bus stability. |
+| **Manuscript & Defense Slide Revisions** | Medium | All | Integrate external model verification results (Lin et al. 2022) into Chapter 4 and update slides for the re-checking panel. |
+
+---
+
+## 2. History & Prior Milestone Context
+*(Below is the operational log leading up to the Nov 21 checking)*
+
+### Status Nov 17–21, 2026 (D20–D24)
 
 ### For Kent: deploy the dual-mask capture (Nov 19, D22)
 *Written by Claude with Cedric, Nov 19. Code reviewed and tested on the laptop; not yet on the Pi.*
