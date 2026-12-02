@@ -1,5 +1,16 @@
 # Project Handoff & Continuity Guide
 
+### Latest update (Dec 2, 2026): Unified classic ESP32 firmware (`Dual_Archi/AgriSentry_Web_ESP32/`)
+*Updated with Kent, Dec 2.*
+
+- Added unified Arduino sketch at `Dual_Archi/AgriSentry_Web_ESP32/AgriSentry_Web_ESP32.ino` + `Dual_Archi/AgriSentry_Web_ESP32/web_dashboard.h` for the classic ESP32 (`ESP32 Dev Module` / NodeMCU-32S, 38-pin). Cedric's ESP32-S3 PlatformIO project (`Dual_Archi/Dual_Archi_Firmware/`) was left untouched.
+- **What is included in one sketch (zero external libraries required, compile-verified via `arduino-cli`):**
+  - Live soil-moisture AP dashboard (`AgriSentry`, `http://192.168.4.1`) + 15-min closed-loop irrigation (fires only after `TIME` sync).
+  - High-level-trigger 12-relay control (`RELAY_ACTIVE_LOW = false`, all pins boot `LOW`/OFF): solenoids P-01..P-09 on GPIOs `2, 26, 13, 14, 27, 19, 18, 17, 16`; pump on `GPIO4`; fan on `GPIO15`; light on `GPIO5`.
+  - Individual relay test panel in the web UI (`POST /relay?idx=0..11&ms=500..10000`, calling `TEST_RELAY`) alongside the existing valve+pump watering test (`POST /water`).
+  - Built-in DHT11 temperature & humidity reader on `GPIO23` (polled every 5 s, shown live on the web dashboard, reported in `CLIM`, and drives auto-fan hysteresis at 35 C / 32 C).
+- **Still pending for Cedric's final Run 4 firmware:** expand `NUM_PODS` to 12 pots + 1 sealed-jar reference probe, enter per-probe `dryADC[]`/`wetADC[]` from the new 3:1:1 mix, update `ML_PER_PERCENT`, add pulse dosing, and wire Pi UART on GPIO21/22.
+
 > [!IMPORTANT]
 > **READ FIRST — Current Status (Nov 24, 2026): Post-Initial Checking Outcome & Path to Re-Checking (Next Year / Term)**
 > - **Initial Milestone Outcome (Nov 21, 2026):** The project did not pass the initial checking milestone. A re-checking has been scheduled for next year / early next term.
